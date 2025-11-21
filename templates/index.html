@@ -1,0 +1,205 @@
+{% extends 'assets/main.html' %}
+{% load static %}
+{% block mainContent %}
+
+
+
+    <section id="services" class="services sections-bg">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Our Services</h2>
+        </div>
+       
+        <div class="row gy-4" data-aos="fade-up" data-aos-delay="100">
+          {% for serv in service %}
+          <div class="col-lg-4 col-md-6">
+            <div class="service-item  position-relative">
+              <div class="icon">
+                <i class="{{ serv.icon }}"></i>
+              </div>
+              <h3>{{ serv.title }}</h3>
+              <p>{{ serv.discription }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        </div>
+        
+    </section><section id="testimonials" class="testimonials">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Testimonials</h2>
+        </div>
+
+        <div class="slides-3 swiper" data-aos="fade-up" data-aos-delay="100">
+          <div class="swiper-wrapper">
+            {% for test in testimonial %}
+            <div class="swiper-slide">
+              <div class="testimonial-wrap">
+                <div class="testimonial-item">
+                  <div class="d-flex align-items-center">
+                     <img src="{{ test.image }}" alt="{{ test.name }}" class="testimonial-img">
+                    <div>
+
+                      <h3>{{ test.name }}</h3>
+                      <h4>{{ test.job }}</h4>
+                      <div class="stars">
+                      {% for i in 'x'|ljust:test.rating %}
+                        <i class="bi bi-star-fill" style="color:gold;"></i>
+                      {% endfor %}
+                    </div>
+                    </div>
+                  </div>
+                  <p>
+                    <i class="bi bi-quote quote-icon-left"></i>
+                    {{ test.review }}
+                    <i class="bi bi-quote quote-icon-right"></i>
+                  </p>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    
+
+    </section><section id="faq" class="faq">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4">
+            <div class="content px-xl-5">
+              <h3>Frequently Asked <strong>Questions</strong></h3>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+
+            <div class="accordion accordion-flush" id="faqlist" data-aos="fade-up" data-aos-delay="100">
+                {% for freq in frequent %}
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-content-{{ forloop.counter }}">
+                    <span class="num">{{ forloop.counter }}.</span>
+                    {{ freq.question }}
+                  </button>
+                </h3>
+                <div id="faq-content-{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#faqlist">
+                  <div class="accordion-body">
+                    {{ freq.answer }}
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+          </div>
+        </div>
+        </div>
+      </div>
+    </section><section id="recent-posts" class="recent-posts sections-bg">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Recent Blog Posts</h2>
+        </div>
+
+        <div class="row gy-4">
+          {% for blog in recent_blog %}
+          <div class="col-xl-4 col-md-6">
+            <article>
+
+              <div class="post-img">
+                <img src="{{ blog.blog_image }}" alt="" class="img-fluid">
+              </div>
+
+              <p class="post-category">{{ blog.category }}</p>
+
+              <h2 class="title">
+                <a href="{% url 'blog_detail' blog.pk %}">{{ blog.title }}</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                <div class="post-meta">
+                <p class="post-author">{{ blog.author }}</p>
+                  <p class="post-date">
+                    <time datetime="2022-01-01">{{ blog.created_at|date:"M j, Y" }}</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div>{% endfor %}
+        </div></div>
+    </section><section id="contact" class="contact">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Contact</h2>
+        </div>
+
+        <div class="row gx-lg-0 gy-4">
+
+          <div class="col-lg-4">
+
+            <div class="info-container d-flex flex-column align-items-center justify-content-center">
+              <div class="info-item d-flex">
+                <i class="bi bi-geo-alt flex-shrink-0"></i>
+                <div>
+                  <h4>Location:</h4>
+                  <p>{{ Location }}</p>
+                </div>
+              </div><div class="info-item d-flex">
+                <i class="bi bi-envelope flex-shrink-0"></i>
+                <div>
+                  <h4>Email:</h4>
+                  <p>{{ Email }}</p>
+                </div>
+              </div><div class="info-item d-flex">
+                <i class="bi bi-phone flex-shrink-0"></i>
+                <div>
+                  <h4>Call:</h4>
+                  <p>{{ Phone }}</p>
+                </div>
+              </div><div class="info-item d-flex">
+                <i class="bi bi-clock flex-shrink-0"></i>
+                <div>
+                  <h4>Open Hours:</h4>
+                  <p>{{ OpenHours }}</p>
+                </div>
+              </div></div>
+
+          </div>
+
+          <div class="col-lg-8">
+            <form action="{% url 'contact' %}" method="post" role="form" class="php-email-form">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-md-6 form-group">
+                  <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6 form-group mt-3 mt-md-0">
+                  <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
+                </div>
+              </div>
+              <div class="form-group mt-3">
+                <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
+              </div>
+              <div class="form-group mt-3">
+                <textarea class="form-control" name="message" rows="7" placeholder="Message" required></textarea>
+              </div>
+              <div class="my-3">
+                <div class="loading">Loading</div>
+                <div class="error-message"></div>
+                <div class="sent-message">Your message has been sent. Thank you!</div>
+              </div>
+              <div class="text-center"><button type="submit">Send Message</button></div>
+            </form>
+          </div></div>
+
+      </div>
+    </section>
+    {% endblock mainContent %}
